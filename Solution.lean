@@ -3,4 +3,4 @@
 -- scoped, not started. Nothing ships from here uncertified.
 module
 
-public import Erdos114.Challenge
+public import Challenge
