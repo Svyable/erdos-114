@@ -5,6 +5,8 @@ module
 
 public import Mathlib
 
+@[expose] public section
+
 open Polynomial MeasureTheory Filter
 
 namespace Erdos114Scope

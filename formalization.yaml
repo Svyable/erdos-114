@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT — do not submit. Scope scaffold only; nothing here is proved yet.
+version: "v0.4"
+
+project:
+  name: "Erdős 114: maximal length of the Erdős–Herzog–Piranian lemniscate"
+  description: >-
+    Source-based Lean formalization of Erdős 114: a monic complex polynomial
+    of degree n ≥ 1 has lemniscate length at most that of z^n - 1. The
+    statement mirrors the upstream formal-conjectures statement. n = 1 is
+    textbook (tractable first shippable piece); n = 2 is Eremenko–Hayman
+    1999; n ≥ n₀ is Tao 2025; the finite middle range [3, n₀] is open
+    until an explicit n₀ is extracted from Tao's proof.
+  authors:
+    - "Sven Hardy Benson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.CV", "math.MG"]
+  msc2020: ["30C10", "30C15", "28A75"]
+
+sources:
+  - title: "Erdős Problem #114"
+    id: "https://www.erdosproblems.com/114"
+    type: "web page"
+    location: "https://www.erdosproblems.com/114"
+    relationship: "formalizes"
+    note: "Monic p of degree n has lemniscate length at most that of z^n - 1."
+    author_endorsement: "not-contacted"
+  - title: "The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree"
+    authors: ["Terence Tao"]
+    id: "arXiv:2512.12455"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2512.12455"
+    relationship: "background"
+    note: "Theorem 1.1 (large n). Implied constants effectively computable but no numeric n₀ stated — extracting an explicit n₀ is the hardest step."
+    author_endorsement: "not-contacted"
+  - title: "On the length of lemniscates"
+    authors: ["Alexandre Eremenko", "Walter Hayman"]
+    id: "10.1112/S0025579300000223"
+    type: "article"
+    location: "https://doi.org/10.1112/S0025579300000223"
+    relationship: "background"
+    note: "n = 2 case (Eremenko–Hayman 1999): extremal is the Bernoulli lemniscate."
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    SCAFFOLD ONLY — do not submit. Challenge states erdos_114 and the
+    n = 1 / n = 2 / middle-range variants (4 sorry-marked TODOs); Solution
+    is an empty skeleton. upstream-114.lean is a vendored copy of the
+    upstream formal-conjectures file (3 further sorry-marked TODOs) kept
+    for reference; it is not part of the build (it imports
+    FormalConjecturesUtil, which is not a dependency here). n = 1 is the
+    tractable first piece; n = 2 and the middle range are NOT YET — they
+    need an explicit n₀ extracted from Tao's proof. Toolchain
+    leanprover/lean4:v4.35.0, mathlib v4.35.0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude"]
+      framework: "AI-assisted Lean development"
+      tool_setup: "n/a"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Scaffold only; no proof work claimed."
+
+fidelity:
+  divergences: >-
+    Statement mirrors the upstream formal-conjectures statement for 114.
+    The middle-range theorem is a statement schema parameterized by n₀,
+    not yet a theorem with a known proof.
+
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "No external review asserted. Nothing is proved; no submission claimed."
+
+alignment:
+  namespace: "Erdos114Scope"
+  statements:
+    - source: "Erdős 114 (this repo; mirrors formal-conjectures)"
+      lean: "Erdos114Scope.erdos_114"
+      module: "Challenge"
+      status: "in-progress"
+      note: "Full statement; sorry-marked TODO."
+    - source: "Erdős 114, n = 1 (textbook)"
+      lean: "Erdos114Scope.erdos_114_one"
+      module: "Challenge"
+      status: "in-progress"
+      note: "Tractable first shippable piece; sorry-marked TODO."
+    - source: "Erdős 114, n = 2 (Eremenko–Hayman 1999)"
+      lean: "Erdos114Scope.erdos_114_two"
+      module: "Challenge"
+      status: "in-progress"
+      note: "Sorry-marked TODO."
+    - source: "Erdős 114, middle range [3, n₀] (this repo)"
+      lean: "Erdos114Scope.erdos_114_middle"
+      module: "Challenge"
+      status: "in-progress"
+      note: "Statement schema; needs explicit n₀ from Tao first."
+
+acknowledgements: >-
+  Erdős for the problem; Tao, Eremenko and Hayman for the mathematics;
+  The Formal Conjectures Authors for the upstream statement; Mathlib;
+  the Palomar starter template.

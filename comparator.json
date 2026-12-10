@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "definition_names": [
+    "Erdos114Scope.lemniscate",
+    "Erdos114Scope.lemniscateLength"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos114Scope.erdos_114",
+    "Erdos114Scope.erdos_114_one",
+    "Erdos114Scope.erdos_114_two",
+    "Erdos114Scope.erdos_114_middle"
+  ]
+}
